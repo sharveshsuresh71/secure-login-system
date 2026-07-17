@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>Log In — Secure Login App</title>
+  <%- include('partials/head') %>
+</head>
+<body>
+  <main class="auth-card">
+    <h1>Log in</h1>
+
+    <% if (registered) { %>
+      <div class="alert alert-success">Account created! You can now log in.</div>
+    <% } %>
+
+    <% if (errors && errors.length) { %>
+      <div class="alert alert-error">
+        <ul>
+          <% errors.forEach(function(e) { %>
+            <li><%= e.msg %></li>
+          <% }) %>
+        </ul>
+      </div>
+    <% } %>
+
+    <form action="/login" method="POST" novalidate>
+      <label for="identifier">Username or email</label>
+      <input type="text" id="identifier" name="identifier" required autocomplete="username" />
+
+      <label for="password">Password</label>
+      <input type="password" id="password" name="password" required autocomplete="current-password" />
+
+      <button type="submit">Log in</button>
+    </form>
+
+    <p class="alt-link">Need an account? <a href="/register">Register</a></p>
+  </main>
+</body>
+</html>

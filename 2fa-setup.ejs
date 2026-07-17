@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>Set Up Two-Factor Authentication — Secure Login App</title>
+  <%- include('partials/head') %>
+</head>
+<body>
+  <main class="auth-card">
+    <h1>Set up Two-Factor Authentication</h1>
+    <p class="hint">Scan this QR code with Google Authenticator, Authy, 1Password, or any TOTP app.</p>
+
+    <div class="qr-wrap">
+      <img src="<%= qrDataUrl %>" alt="2FA QR code" width="200" height="200" />
+    </div>
+
+    <p class="hint">Can't scan? Enter this key manually:</p>
+    <code class="manual-key"><%= manualKey %></code>
+
+    <% if (errors && errors.length) { %>
+      <div class="alert alert-error">
+        <ul>
+          <% errors.forEach(function(e) { %>
+            <li><%= e.msg %></li>
+          <% }) %>
+        </ul>
+      </div>
+    <% } %>
+
+    <form action="/dashboard/2fa/setup" method="POST" novalidate>
+      <label for="token">Enter the 6-digit code to confirm</label>
+      <input
+        type="text" id="token" name="token" required
+        inputmode="numeric" pattern="[0-9]{6}" maxlength="6"
+        autocomplete="one-time-code"
+      />
+      <button type="submit">Confirm & enable</button>
+    </form>
+
+    <p class="alt-link"><a href="/dashboard">Cancel</a></p>
+  </main>
+</body>
+</html>

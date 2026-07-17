@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>Dashboard — Secure Login App</title>
+  <%- include('partials/head') %>
+</head>
+<body>
+  <main class="dashboard-card">
+    <div class="dashboard-header">
+      <h1>Welcome, <%= user.username %></h1>
+      <form action="/logout" method="POST">
+        <button type="submit" class="btn-secondary">Log out</button>
+      </form>
+    </div>
+
+    <% if (typeof error !== 'undefined' && error) { %>
+      <div class="alert alert-error"><%= error %></div>
+    <% } %>
+
+    <section class="info-block">
+      <h2>Account</h2>
+      <p><strong>Username:</strong> <%= user.username %></p>
+      <p><strong>Email:</strong> <%= user.email %></p>
+      <p><strong>Member since:</strong> <%= user.created_at %></p>
+    </section>
+
+    <section class="info-block">
+      <h2>Two-Factor Authentication</h2>
+      <% if (user.totp_enabled) { %>
+        <p class="status-on">✔ Enabled</p>
+        <form action="/dashboard/2fa/disable" method="POST"
+              onsubmit="return confirm('Disable two-factor authentication?');">
+          <button type="submit" class="btn-danger">Disable Two-Factor Authentication</button>
+        </form>
+      <% } else { %>
+        <p class="status-off">✘ Not enabled</p>
+        <a href="/dashboard/2fa/setup" class="btn-primary">Enable Two-Factor Authentication</a>
+      <% } %>
+    </section>
+  </main>
+</body>
+</html>

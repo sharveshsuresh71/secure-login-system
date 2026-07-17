@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>Two-Factor Verification — Secure Login App</title>
+  <%- include('partials/head') %>
+</head>
+<body>
+  <main class="auth-card">
+    <h1>Two-factor verification</h1>
+    <p class="hint">Enter the 6-digit code from your authenticator app.</p>
+
+    <% if (errors && errors.length) { %>
+      <div class="alert alert-error">
+        <ul>
+          <% errors.forEach(function(e) { %>
+            <li><%= e.msg %></li>
+          <% }) %>
+        </ul>
+      </div>
+    <% } %>
+
+    <form action="/login/2fa" method="POST" novalidate>
+      <label for="token">Authentication code</label>
+      <input
+        type="text" id="token" name="token" required
+        inputmode="numeric" pattern="[0-9]{6}" maxlength="6"
+        autocomplete="one-time-code" autofocus
+      />
+      <button type="submit">Verify</button>
+    </form>
+  </main>
+</body>
+</html>
